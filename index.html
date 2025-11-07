@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVSTCHA Technology Roadmap v2.1</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #004a99 0%, #0066cc 100%);
+            color: #ffffff;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: #e8f0f7;
+            margin: 8px 0 0 0;
+        }
+        .tab-container {
+            width: 100%;
+        }
+        .tab-buttons {
+            display: flex;
+            background-color: #e9ecef;
+            border-bottom: 2px solid #dee2e6;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-button {
+            padding: 14px 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #e9ecef;
+            color: #005a9c;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-right: 1px solid #dee2e6;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .tab-button:hover {
+            background-color: #dee2e6;
+        }
+        .tab-button.active {
+            background-color: #ffffff;
+            color: #004a99;
+            border-bottom: 3px solid #005a9c;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+            padding: 35px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        h2 {
+            color: #005a9c;
+            border-bottom: 3px solid #005a9c;
+            padding-bottom: 12px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        h3 {
+            color: #004a99;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-left: 4px solid #005a9c;
+            padding-left: 12px;
+        }
+        h4 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            font-size: 0.95rem;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 14px 16px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #005a9c;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .initiative-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+        .initiative-card {
+            background: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 22px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .initiative-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s;
+        }
+        ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.88em;
+            color: #d63384;
+        }
+        .critical {
+            font-weight: 700;
+            color: #d93025;
+            background-color: #fee;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .warning {
+            font-weight: 600;
+            color: #ff8c00;
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .success {
+            font-weight: 600;
+            color: #28a745;
+            background-color: #d4edda;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #005a9c;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ff8c00;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .budget-tag {
+            display: inline-block;
+            background-color: #ffeaa7;
+            color: #d63031;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-left: 8px;
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .metric-card strong {
+            color: #005a9c;
+            display: block;
+            margin-bottom: 5px;
+        }
+        @media (max-width: 1024px) {
+            .tab-button {
+                font-size: 0.8rem;
+                padding: 12px 12px;
+            }
+        }
+        @media (max-width: 768px) {
+            .tab-button {
+                padding: 12px 10px;
+                font-size: 0.75rem;
+            }
+            .tab-content {
+                padding: 20px;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .initiative-grid {
+                grid-template-columns: 1fr;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            
+            var targetTab = document.getElementById(tabName);
+            if (targetTab) {
+                targetTab.classList.add("active");
+                evt.currentTarget.classList.add("active");
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>INVSTCHA Technology Roadmap v2.1</h1>
+            <p>A Comprehensive 12-Month Plan for Launching & Scaling an Enterprise-Grade RWA Tokenization Platform</p>
+        </header>
+
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="openTab(event, 'summary')">Executive Summary</button>
+                <button class="tab-button" onclick="openTab(event, 'architecture')">Technical Architecture</button>
+                <button class="tab-button" onclick="openTab(event, 'risks')">Risks & Mitigation</button>
+                <button class="tab-button" onclick="openTab(event, 'compliance')">Compliance & Legal</button>
+                <button class="tab-button" onclick="openTab(event, 'budget')">Budget & Resources</button>
+                <button class="tab-button" onclick="openTab(event, 'kpis')">Success Metrics</button>
+                <button class="tab-button" onclick="openTab(event, 'phase1')">Phase 1 (0-3m)</button>
+                <button class="tab-button" onclick="openTab(event, 'phase2')">Phase 2 (3-5m)</button>
+                <button class="tab-button" onclick="openTab(event, 'phase3')">Phase 3 (5-8m)</button>
+                <button class="tab-button" onclick="openTab(event, 'phase4')">Phase 4 (8-12m)</button>
+            </div>
+
+            <!-- EXECUTIVE SUMMARY TAB -->
+            <div id="summary" class="tab-content active">
+                <h2>Executive Summary</h2>
+                
+                <div class="info-box">
+                    <strong>Mission:</strong> INVSTCHA is building India's premier platform for fractional investment in Real-World Assets (RWAs), starting with Content IP and expanding into alternative assets like startup equity, real estate, and collectibles.
+                </div>
+
+                <h3>Dual-Track Business Model</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>🇮🇳 Track A: Indian Fractional Investment Model</h4>
+                        <p><strong>Legal Structure:</strong> Investors are onboarded via private placement into a Limited Liability Partnership (LLP/SPV) and receive actual legal ownership.</p>
+                        <p><strong>Technology Layer:</strong> The <code>XRC20Project</code> token on XDC Blockchain serves as a digital "wrapper" representing legal ownership, enabling future liquidity through our internal secondary market.</p>
+                        <p><strong>Compliance:</strong> Not classified as securities; structured as fractional ownership in registered legal entities.</p>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>🌍 Track B: Global Utility Token Model</h4>
+                        <p><strong>Legal Structure:</strong> Projects launch as utility tokens providing IP benefits (access, content, community perks, governance rights) rather than direct equity.</p>
+                        <p><strong>Technology Layer:</strong> Multi-chain support (BSC, Ethereum, Polygon) with bridge functionality.</p>
+                        <p><strong>Compliance:</strong> Structured to avoid securities classification; positioned for future Security Token Offering (STO) licensing.</p>
+                    </div>
+                </div>
+
+                <h3>Current State & Critical Path</h3>
+                <p>The v1.0 platform is functionally complete with 5 core smart contracts deployed on XDC testnet:</p>
+                <ul>
+                    <li><code>FactoryCore.sol</code> - Asset deployment factory</li>
+                    <li><code>XRC20Project.sol</code> - Wrapper token standard</li>
+                    <li><code>Escrow.sol</code> - Funds & dividend management</li>
+                    <li><code>OrderManager.sol</code> - Primary market operations</li>
+                    <li><code>IINRStablecoin.sol</code> - Internal stablecoin (1:1 INR backed)</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL BLOCKER:</strong> Platform CANNOT launch with real funds until a comprehensive third-party security audit is completed. This is non-negotiable and represents our highest priority investment.
+                </div>
+
+                <h3>12-Month Roadmap Overview</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Timeline</th>
+                            <th>Key Objective</th>
+                            <th>Est. Budget</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phase 1</strong></td>
+                            <td>Months 0-3</td>
+                            <td>Security audit, fixes, and controlled launch of Indian model</td>
+                            <td>$[85K-120K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 2</strong></td>
+                            <td>Months 3-5</td>
+                            <td>Stabilize operations, prove dividend distribution model</td>
+                            <td>$[45K-65K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 3</strong></td>
+                            <td>Months 5-8</td>
+                            <td>Expand to alternative assets (startup equity, real estate)</td>
+                            <td>$[65K-95K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 4</strong></td>
+                            <td>Months 8-12</td>
+                            <td>Launch secondary market + global utility token pilot</td>
+                            <td>$[95K-135K]</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Strategic Differentiators</h3>
+                <ul>
+                    <li><strong>Regulatory-First Approach:</strong> Built-in compliance from day one with legal structures validated before technology deployment</li>
+                    <li><strong>Dual Revenue Streams:</strong> Platform fees (2-3%) + transaction fees on secondary market</li>
+                    <li><strong>Vertical Integration:</strong> End-to-end platform from KYC to dividend distribution to secondary trading</li>
+                    <li><strong>Asset Diversification:</strong> Multi-asset platform positioned to capture the entire RWA tokenization market in India</li>
+                </ul>
+            </div>
+
+            <!-- TECHNICAL ARCHITECTURE TAB -->
+            <div id="architecture" class="tab-content">
+                <h2>Technical Architecture & Infrastructure</h2>
+
+                <div class="info-box">
+                    <strong>Architecture Pattern:</strong> Microservices-based, event-driven architecture with clear separation between blockchain layer, business logic, and presentation layer.
+                </div>
+
+                <h3>Technology Stack</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Layer</th>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Blockchain</strong></td>
+                            <td>XDC Network (XRC20 Standard)</td>
+                            <td>Smart contracts, token issuance, immutable records</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend API</strong></td>
+                            <td>Node.js / Python (FastAPI)</td>
+                            <td>Business logic, API gateway, webhook handlers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Database</strong></td>
+                            <td>PostgreSQL (Primary) + Redis (Cache)</td>
+                            <td>User data, transaction history, off-chain metadata</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frontend</strong></td>
+                            <td>React.js / Next.js</td>
+                            <td>Web application, responsive UI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cloud Infrastructure</strong></td>
+                            <td>AWS / Google Cloud Platform</td>
+                            <td>Hosting, compute, storage, CDN</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wallet Integration</strong></td>
+                            <td>Web3.js, Metamask, XDCPay</td>
+                            <td>User wallet connectivity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Payment Gateway</strong></td>
+                            <td>Razorpay / Cashfree</td>
+                            <td>Fiat on-ramp (INR deposits)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>KYC/AML</strong></td>
+                            <td>Aadhaar eKYC / DigiLocker</td>
+                            <td>Identity verification, compliance</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monitoring</strong></td>
+                            <td>Datadog / Prometheus + Grafana</td>
+                            <td>System health, performance metrics</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analytics</strong></td>
+                            <td>Mixpanel / Google Analytics</td>
+                            <td>User behavior, conversion funnels</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Infrastructure & DevOps</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Cloud Architecture</h4>
+                        <ul>
+                            <li><strong>Multi-Region:</strong> Primary in Mumbai (ap-south-1), DR in Singapore</li>
+                            <li><strong>Load Balancing:</strong> ALB with auto-scaling groups</li>
+                            <li><strong>CDN:</strong> CloudFront for static assets</li>
+                            <li><strong>Database:</strong> RDS PostgreSQL with read replicas</li>
+                            <li><strong>Storage:</strong> S3 for documents (encrypted at rest)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>CI/CD Pipeline</h4>
+                        <ul>
+                            <li><strong>Version Control:</strong> Git with protected branches</li>
+                            <li><strong>CI/CD:</strong> GitHub Actions / Jenkins</li>
+                            <li><strong>Deployment:</strong> Blue-green for zero-downtime</li>
+                            <li><strong>Containers:</strong> Docker + ECS/Kubernetes</li>
+                            <li><strong>IaC:</strong> Terraform for infrastructure</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Security Infrastructure</h4>
+                        <ul>
+                            <li><strong>DDoS Protection:</strong> AWS Shield / CloudFlare</li>
+                            <li><strong>WAF:</strong> Web Application Firewall</li>
+                            <li><strong>SSL/TLS:</strong> End-to-end encryption (TLS 1.3)</li>
+                            <li><strong>Secrets:</strong> AWS Secrets Manager / Vault</li>
+                            <li><strong>API Security:</strong> Rate limiting, OAuth 2.0</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Monitoring & SLAs</h4>
+                        <ul>
+                            <li><strong>Uptime Target:</strong> 99.9% (43 min downtime/month)</li>
+                            <li><strong>Logs:</strong> ELK Stack (Elasticsearch, Kibana)</li>
+                            <li><strong>APM:</strong> Distributed tracing enabled</li>
+                            <li><strong>Alerts:</strong> PagerDuty, Slack for incidents</li>
+                            <li><strong>Response Time:</strong> P95 < 500ms</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Performance Targets</h3>
+                <div class="metric-card">
+                    <strong>Transactions Per Second:</strong> 100 TPS (Phase 1) → 500 TPS (Phase 4)
+                </div>
+                <div class="metric-card">
+                    <strong>Concurrent Users:</strong> 10,000 with < 2s page load time
+                </div>
+                <div class="metric-card">
+                    <strong>API Response:</strong> P95 < 500ms (read), < 2s (write)
+                </div>
+            </div>
+
+            <!-- RISKS & MITIGATION TAB -->
+            <div id="risks" class="tab-content">
+                <h2>Comprehensive Risk Analysis & Mitigation</h2>
+
+                <h3>Critical Risks (Priority 1)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Risk</th>
+                            <th style="width: 15%;">Impact</th>
+                            <th style="width: 15%;">Probability</th>
+                            <th style="width: 45%;">Mitigation Strategy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>R1: Smart Contract Vulnerability</strong></td>
+                            <td><span class="critical">CATASTROPHIC</span></td>
+                            <td><span class="warning">MEDIUM</span></td>
+                            <td>
+                                <strong>Pre-Launch:</strong>
+                                <ul>
+                                    <li>Mandatory 3rd-party audit (CertiK/Quantstamp)</li>
+                                    <li>Bug bounty program ($50K-$100K)</li>
+                                    <li>Implement all audit recommendations</li>
+                                </ul>
+                                <strong>Post-Launch:</strong>
+                                <ul>
+                                    <li>Multi-sig admin (3-of-5 signatures)</li>
+                                    <li>Emergency pause() with 24h timelock</li>
+                                    <li>Gradual TVL ramp ($100K → $500K → Unlimited)</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>R2: Regulatory Reclassification</strong></td>
+                            <td><span class="critical">SEVERE</span></td>
+                            <td><span class="warning">MEDIUM</span></td>
+                            <td>
+                                <ul>
+                                    <li>Legal opinion from tier-1 Indian law firm</li>
+                                    <li>Ex-SEBI officials on advisory board</li>
+                                    <li>Quarterly compliance reviews</li>
+                                    <li>Pre-negotiated legal defense fund</li>
+                                    <li>Token buyback mechanism at NAV if needed</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>R3: Banking/Payment Freeze</strong></td>
+                            <td><span class="critical">SEVERE</span></td>
+                            <td><span class="warning">MEDIUM-HIGH</span></td>
+                            <td>
+                                <ul>
+                                    <li>3+ payment gateways (Razorpay, Cashfree, Paytm)</li>
+                                    <li>Multiple bank accounts across banks</li>
+                                    <li>Partnership with crypto-friendly banks</li>
+                                    <li>Clear messaging: "Not crypto trading"</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>R4: Security Breach</strong></td>
+                            <td><span class="critical">SEVERE</span></td>
+                            <td><span class="warning">MEDIUM</span></td>
+                            <td>
+                                <ul>
+                                    <li>Mandatory MFA for all users</li>
+                                    <li>24h withdrawal delay for new addresses</li>
+                                    <li>80% funds in cold storage</li>
+                                    <li>Quarterly penetration testing</li>
+                                    <li>24/7 SOC monitoring</li>
+                                    <li>Cybersecurity insurance</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>High Priority Risks (Priority 2)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Risk</th>
+                            <th style="width: 15%;">Impact</th>
+                            <th style="width: 60%;">Mitigation Strategy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>R5: Liquidity Crisis</strong></td>
+                            <td><span class="warning">HIGH</span></td>
+                            <td>
+                                <ul>
+                                    <li>Clear investor education: "Illiquid until Month 8+"</li>
+                                    <li>Minimum investment horizons disclosed</li>
+                                    <li>Accelerated secondary market development</li>
+                                    <li>Optional buyback facility for distressed sales</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>R6: Asset Quality Issues</strong></td>
+                            <td><span class="warning">HIGH</span></td>
+                            <td>
+                                <ul>
+                                    <li>Rigorous due diligence framework</li>
+                                    <li>Third-party asset valuation</li>
+                                    <li>Creator/project escrow mechanisms</li>
+                                    <li>Regular performance monitoring</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>R7: Market Adoption Risk</strong></td>
+                            <td><span class="warning">HIGH</span></td>
+                            <td>
+                                <ul>
+                                    <li>Pilot with known IP (Shankar Mahadevan)</li>
+                                    <li>Targeted marketing to HNI investors first</li>
+                                    <li>Partnership with established platforms</li>
+                                    <li>Education-focused content marketing</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- COMPLIANCE & LEGAL TAB -->
+            <div id="compliance" class="tab-content">
+                <h2>Compliance & Legal Framework</h2>
+
+                <h3>Regulatory Validation Requirements</h3>
+                <div class="warning-box">
+                    <strong>⚠️ PRE-LAUNCH REQUIREMENT:</strong> The following legal validations MUST be completed before handling real investor funds.
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Area</th>
+                            <th>Requirement</th>
+                            <th>Status</th>
+                            <th>Budget</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Securities Law Opinion</strong></td>
+                            <td>Written opinion from tier-1 Indian law firm confirming LLP+wrapper model does not constitute securities offering under SEBI regulations</td>
+                            <td><span class="warning">To Be Obtained</span></td>
+                            <td>$[15K-25K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LLP Registration</strong></td>
+                            <td>Standardized LLP/SPV template for each asset, registered with MCA</td>
+                            <td><span class="warning">Template Needed</span></td>
+                            <td>$[2K-5K per asset]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AML/KYC Compliance</strong></td>
+                            <td>PMLA compliance program, integration with government eKYC</td>
+                            <td><span class="warning">In Progress</span></td>
+                            <td>$[10K-15K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Privacy</strong></td>
+                            <td>DPDPA (India) compliance, GDPR for global users</td>
+                            <td><span class="warning">To Be Completed</span></td>
+                            <td>$[8K-12K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax Framework</strong></td>
+                            <td>TDS/withholding tax mechanisms, investor tax reporting (Form 16A equivalent)</td>
+                            <td><span class="warning">Pending</span></td>
+                            <td>$[5K-8K]</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Ongoing Compliance Operations</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>KYC/AML Program</h4>
+                        <ul>
+                            <li><strong>Tier 1:</strong> Aadhaar eKYC (up to ₹50K investment)</li>
+                            <li><strong>Tier 2:</strong> Video KYC + bank statements (₹50K-₹2L)</li>
+                            <li><strong>Tier 3:</strong> Enhanced DD for HNI (>₹2L)</li>
+                            <li><strong>Monitoring:</strong> Transaction monitoring for suspicious activity</li>
+                            <li><strong>Reporting:</strong> STR/CTR filing with FIU-India</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Tax Compliance</h4>
+                        <ul>
+                            <li><strong>TDS Deduction:</strong> Automatic withholding on dividend payments</li>
+                            <li><strong>Form 16A:</strong> TDS certificates issued to investors</li>
+                            <li><strong>GST:</strong> 18% GST on platform fees</li>
+                            <li><strong>Annual Reporting:</strong> Investor income statements</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Data Privacy</h4>
+                        <ul>
+                            <li><strong>Consent Management:</strong> Explicit opt-in for data processing</li>
+                            <li><strong>Data Minimization:</strong> Collect only necessary information</li>
+                            <li><strong>Right to Deletion:</strong> User data deletion within 30 days</li>
+                            <li><strong>Breach Notification:</strong> 72-hour notification protocol</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Legal Documentation</h4>
+                        <ul>
+                            <li><strong>Terms of Service:</strong> Platform usage terms</li>
+                            <li><strong>Privacy Policy:</strong> Data handling disclosure</li>
+                            <li><strong>LLP Agreement:</strong> Investor partnership deed</li>
+                            <li><strong>Risk Disclosures:</strong> Mandatory investment warnings</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Compliance Roadmap by Phase</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Compliance Milestones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phase 1</strong></td>
+                            <td>Securities law opinion obtained, KYC provider integrated, PMLA program documented, all legal templates finalized</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 2</strong></td>
+                            <td>First tax filing completed, audit of KYC processes, privacy compliance certification</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 3</strong></td>
+                            <td>Expansion of legal framework to alternative assets, updated compliance documentation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 4</strong></td>
+                            <td>Secondary market compliance (P2P trading regulations), global utility token legal framework, STO license application initiated</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- BUDGET & RESOURCES TAB -->
+            <div id="budget" class="tab-content">
+                <h2>Budget & Resource Requirements</h2>
+
+                <h3>Phase-Wise Budget Breakdown</h3>
+                
+                <div class="info-box">
+                    <strong>Note:</strong> All budget figures are estimates and should be validated with vendor quotes. Figures shown in USD for standardization.
+                </div>
+
+                <h3>Phase 1: Security & Launch (0-3 Months)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Item</th>
+                            <th>Estimated Cost</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3"><strong>Security</strong></td>
+                            <td>Smart Contract Audit (Tier-1 firm)</td>
+                            <td>$[35K-50K]</td>
+                            <td>CertiK, Quantstamp, OpenZeppelin</td>
+                        </tr>
+                        <tr>
+                            <td>Penetration Testing</td>
+                            <td>$[8K-12K]</td>
+                            <td>Infrastructure & application security</td>
+                        </tr>
+                        <tr>
+                            <td>Bug Bounty Program (Initial)</td>
+                            <td>$[5K-10K]</td>
+                            <td>Platform for white-hat hackers</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>Legal & Compliance</strong></td>
+                            <td>Securities Law Opinion</td>
+                            <td>$[15K-25K]</td>
+                            <td>Tier-1 Indian law firm</td>
+                        </tr>
+                        <tr>
+                            <td>KYC/AML Setup</td>
+                            <td>$[10K-15K]</td>
+                            <td>Provider integration + compliance program</td>
+                        </tr>
+                        <tr>
+                            <td>Legal Documentation</td>
+                            <td>$[5K-8K]</td>
+                            <td>T&C, Privacy Policy, LLP templates</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>Infrastructure</strong></td>
+                            <td>Cloud Setup (AWS/GCP)</td>
+                            <td>$[3K-5K]</td>
+                            <td>One-time setup + 3 months operational</td>
+                        </tr>
+                        <tr>
+                            <td>Monitoring Tools</td>
+                            <td>$[2K-3K]</td>
+                            <td>Datadog/New Relic setup + licenses</td>
+                        </tr>
+                        <tr>
+                            <td>Payment Gateway Integration</td>
+                            <td>$[3K-5K]</td>
+                            <td>Razorpay/Cashfree setup fees</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>Team & Operations</strong></td>
+                            <td>Additional Dev Resources (if needed)</td>
+                            <td>$[10K-15K]</td>
+                            <td>Contractors for audit fixes</td>
+                        </tr>
+                        <tr>
+                            <td>Marketing & Launch</td>
+                            <td>$[5K-8K]</td>
+                            <td>Initial brand awareness campaign</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>Phase 1 Total</strong></td>
+                            <td><strong>$[101K-156K]</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Phase 2: Stabilization (3-5 Months)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Item</th>
+                            <th>Estimated Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Infrastructure</strong></td>
+                            <td>Cloud operational costs (2 months)</td>
+                            <td>$[4K-6K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Development</strong></td>
+                            <td>Dashboard v2 development</td>
+                            <td>$[15K-20K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analytics</strong></td>
+                            <td>Mixpanel setup + data pipeline</td>
+                            <td>$[3K-5K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Customer Support</strong></td>
+                            <td>Support tools + training</td>
+                            <td>$[5K-8K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compliance</strong></td>
+                            <td>Tax compliance setup</td>
+                            <td>$[5K-8K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marketing</strong></td>
+                            <td>User acquisition campaigns</td>
+                            <td>$[15K-20K]</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>Phase 2 Total</strong></td>
+                            <td><strong>$[47K-67K]</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Phase 3: Asset Expansion (5-8 Months)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Item</th>
+                            <th>Estimated Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Infrastructure</strong></td>
+                            <td>Cloud operational costs (3 months)</td>
+                            <td>$[6K-9K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Smart Contracts</strong></td>
+                            <td>Alternative asset contracts development</td>
+                            <td>$[20K-30K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Security</strong></td>
+                            <td>Audit for new contracts (mini-audit)</td>
+                            <td>$[15K-20K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legal</strong></td>
+                            <td>Alternative asset legal framework</td>
+                            <td>$[10K-15K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Development</strong></td>
+                            <td>Multi-asset UI/UX redesign</td>
+                            <td>$[15K-20K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marketing</strong></td>
+                            <td>Asset category launch campaigns</td>
+                            <td>$[10K-15K]</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>Phase 3 Total</strong></td>
+                            <td><strong>$[76K-109K]</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Phase 4: Liquidity & Global (8-12 Months)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Item</th>
+                            <th>Estimated Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Infrastructure</strong></td>
+                            <td>Cloud operational costs (4 months)</td>
+                            <td>$[8K-12K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Smart Contracts</strong></td>
+                            <td>Secondary market contract development</td>
+                            <td>$[25K-35K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Security</strong></td>
+                            <td>Full audit of secondary market contracts</td>
+                            <td>$[30K-40K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Development</strong></td>
+                            <td>Secondary market UI + order matching</td>
+                            <td>$[20K-30K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legal</strong></td>
+                            <td>Global utility token legal framework</td>
+                            <td>$[15K-20K]</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marketing</strong></td>
+                            <td>Global launch campaigns</td>
+                            <td>$[20K-30K]</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>Phase 4 Total</strong></td>
+                            <td><strong>$[118K-167K]</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="warning-box">
+                    <strong>TOTAL 12-MONTH BUDGET: $[342K-499K]</strong><br>
+                    This excludes ongoing operational salaries for core team. Add $[XXX-XXX]K for team salaries based on team size.
+                </div>
+
+                <h3>Team Requirements by Phase</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Phase 1</th>
+                            <th>Phase 2</th>
+                            <th>Phase 3</th>
+                            <th>Phase 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Blockchain Developers</strong></td>
+                            <td>2 FTE</td>
+                            <td>2 FTE</td>
+                            <td>3 FTE</td>
+                            <td>3 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend Developers</strong></td>
+                            <td>2 FTE</td>
+                            <td>3 FTE</td>
+                            <td>3 FTE</td>
+                            <td>4 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frontend Developers</strong></td>
+                            <td>2 FTE</td>
+                            <td>2 FTE</td>
+                            <td>3 FTE</td>
+                            <td>3 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DevOps Engineer</strong></td>
+                            <td>1 FTE</td>
+                            <td>1 FTE</td>
+                            <td>2 FTE</td>
+                            <td>2 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>QA/Security</strong></td>
+                            <td>1 FTE</td>
+                            <td>2 FTE</td>
+                            <td>2 FTE</td>
+                            <td>2 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Product Manager</strong></td>
+                            <td>1 FTE</td>
+                            <td>1 FTE</td>
+                            <td>1 FTE</td>
+                            <td>2 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legal/Compliance</strong></td>
+                            <td>1 FTE</td>
+                            <td>1 FTE</td>
+                            <td>2 FTE</td>
+                            <td>2 FTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Customer Support</strong></td>
+                            <td>-</td>
+                            <td>2 FTE</td>
+                            <td>3 FTE</td>
+                            <td>5 FTE</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SUCCESS METRICS TAB -->
+            <div id="kpis" class="tab-content">
+                <h2>Success Metrics & KPIs</h2>
+
+                <div class="info-box">
+                    <strong>Philosophy:</strong> We measure success across three dimensions - Platform Health (technical), Business Growth (commercial), and User Satisfaction (experience).
+                </div>
+
+                <h3>Phase 1 KPIs (0-3 Months): Foundation & Launch</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Platform Health</h4>
+                        <ul>
+                            <li><strong>Uptime:</strong> ≥ 99.5%</li>
+                            <li><strong>Smart Contract Audit:</strong> Zero critical/high vulnerabilities</li>
+                            <li><strong>API Response Time:</strong> P95 < 800ms</li>
+                            <li><strong>Failed Transactions:</strong> < 2%</li>
+                            <li><strong>Security Incidents:</strong> Zero</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Business Growth</h4>
+                        <ul>
+                            <li><strong>Registered Users:</strong> 500+ KYC-verified</li>
+                            <li><strong>Active Projects:</strong> 2-3 live assets</li>
+                            <li><strong>Total Value Locked:</strong> $100K-250K</li>
+                            <li><strong>Platform Revenue:</strong> $[X]K in fees</li>
+                            <li><strong>Conversion Rate:</strong> 15% (signup → investment)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>User Satisfaction</h4>
+                        <ul>
+                            <li><strong>KYC Completion Time:</strong> < 15 minutes</li>
+                            <li><strong>Investment Flow:</strong> < 5 minutes (deposit → purchase)</li>
+                            <li><strong>Support Response:</strong> < 4 hours</li>
+                            <li><strong>NPS Score:</strong> ≥ 40</li>
+                            <li><strong>User Complaints:</strong> < 5% of users</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Phase 2 KPIs (3-5 Months): Stabilization</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Platform Health</h4>
+                        <ul>
+                            <li><strong>Uptime:</strong> ≥ 99.7%</li>
+                            <li><strong>API Response Time:</strong> P95 < 600ms</li>
+                            <li><strong>Dividend Distribution:</strong> 100% successful (critical test)</li>
+                            <li><strong>Database Performance:</strong> 99% queries < 100ms</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Business Growth</h4>
+                        <ul>
+                            <li><strong>Registered Users:</strong> 2,000+ KYC-verified</li>
+                            <li><strong>Active Projects:</strong> 5-7 live assets</li>
+                            <li><strong>Total Value Locked:</strong> $500K-1M</li>
+                            <li><strong>Month-over-Month Growth:</strong> 40%+</li>
+                            <li><strong>Repeat Investment Rate:</strong> 25%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>User Satisfaction</h4>
+                        <ul>
+                            <li><strong>Dashboard Engagement:</strong> 60% weekly active</li>
+                            <li><strong>NPS Score:</strong> ≥ 50</li>
+                            <li><strong>Support Response:</strong> < 2 hours</li>
+                            <li><strong>Referral Rate:</strong> 15% of users refer others</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Phase 3 KPIs (5-8 Months): Asset Diversification</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Platform Health</h4>
+                        <ul>
+                            <li><strong>Uptime:</strong> ≥ 99.9%</li>
+                            <li><strong>Multi-Asset Support:</strong> 2+ asset types live</li>
+                            <li><strong>System Scalability:</strong> Support 5K concurrent users</li>
+                            <li><strong>Alternative Asset Contracts:</strong> Audited with zero critical issues</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Business Growth</h4>
+                        <ul>
+                            <li><strong>Registered Users:</strong> 5,000+ KYC-verified</li>
+                            <li><strong>Active Projects:</strong> 12-15 live assets</li>
+                            <li><strong>Total Value Locked:</strong> $2M-3M</li>
+                            <li><strong>Asset Type Distribution:</strong> 30%+ from alternative assets</li>
+                            <li><strong>Average Investment Size:</strong> ₹25,000+</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>User Satisfaction</h4>
+                        <ul>
+                            <li><strong>NPS Score:</strong> ≥ 60</li>
+                            <li><strong>Portfolio Engagement:</strong> 70% monthly active</li>
+                            <li><strong>Creator Satisfaction:</strong> ≥ 8/10 rating</li>
+                            <li><strong>Support Resolution:</strong> 90% first-contact</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Phase 4 KPIs (8-12 Months): Liquidity & Global</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Platform Health</h4>
+                        <ul>
+                            <li><strong>Uptime:</strong> ≥ 99.9%</li>
+                            <li><strong>Secondary Market:</strong> Live with zero security incidents</li>
+                            <li><strong>Transaction Throughput:</strong> 500 TPS capacity</li>
+                            <li><strong>Global Infrastructure:</strong> Multi-region deployment</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Business Growth</h4>
+                        <ul>
+                            <li><strong>Registered Users:</strong> 10,000+ (India) + 1,000+ (Global)</li>
+                            <li><strong>Active Projects:</strong> 25-30 live assets</li>
+                            <li><strong>Total Value Locked:</strong> $5M-8M</li>
+                            <li><strong>Secondary Market Volume:</strong> $500K+ monthly</li>
+                            <li><strong>Liquidity Depth:</strong> 20%+ of tokens available for trading</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>User Satisfaction</h4>
+                        <ul>
+                            <li><strong>NPS Score:</strong> ≥ 65</li>
+                            <li><strong>Liquidity Access:</strong> Avg 24-48h to find buyer</li>
+                            <li><strong>Global User Retention:</strong> 60% 30-day retention</li>
+                            <li><strong>Platform Fee Acceptance:</strong> < 10% complaints</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Dashboard & Reporting</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric Type</th>
+                            <th>Review Frequency</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Platform Health</strong></td>
+                            <td>Daily (automated alerts)</td>
+                            <td>CTO / DevOps Lead</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business Growth</strong></td>
+                            <td>Weekly review, Monthly deep-dive</td>
+                            <td>CEO / Product Lead</td>
+                        </tr>
+                        <tr>
+                            <td><strong>User Satisfaction</strong></td>
+                            <td>Weekly NPS, Monthly surveys</td>
+                            <td>Product Manager</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Security & Compliance</strong></td>
+                            <td>Daily monitoring, Monthly audit</td>
+                            <td>CISO / Compliance Officer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PHASE 1 TAB -->
+            <div id="phase1" class="tab-content">
+                <h2>Phase 1: Security Audit & Controlled Launch (Months 0-3)</h2>
+                
+                <div class="warning-box">
+                    <strong>CRITICAL SUCCESS FACTOR:</strong> This phase cannot be rushed. A thorough security audit and proper launch preparation are non-negotiable for protecting investor funds.
+                </div>
+
+                <h3>Phase Objectives</h3>
+                <ul>
+                    <li>Complete comprehensive third-party security audit of all smart contracts</li>
+                    <li>Implement all audit recommendations and fixes</li>
+                    <li>Deploy audited contracts to XDC mainnet with proper governance</li>
+                    <li>Launch controlled pilot with 2-3 curated projects</li>
+                    <li>Validate end-to-end user journey from KYC to investment to dividend</li>
+                </ul>
+
+                <h3>Month 1: Security Audit & Legal Validation</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Smart Contract Audit</h4>
+                        <ul>
+                            <li><strong>Week 1-2:</strong> Engage audit firm (CertiK/Quantstamp/OpenZeppelin)</li>
+                            <li><strong>Week 2-4:</strong> Audit execution (automated + manual review)</li>
+                            <li><strong>Deliverable:</strong> Comprehensive audit report with severity ratings</li>
+                            <li><span class="budget-tag">Budget: $35K-50K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Legal Framework Validation</h4>
+                        <ul>
+                            <li><strong>Securities Opinion:</strong> Engage tier-1 law firm for written opinion</li>
+                            <li><strong>LLP Templates:</strong> Finalize standardized SPV structure</li>
+                            <li><strong>Documentation:</strong> Terms, Privacy Policy, Risk Disclosures</li>
+                            <li><span class="budget-tag">Budget: $20K-30K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Infrastructure Setup</h4>
+                        <ul>
+                            <li><strong>Cloud Deployment:</strong> Production AWS/GCP environment</li>
+                            <li><strong>Monitoring:</strong> Datadog/New Relic integration</li>
+                            <li><strong>Security:</strong> WAF, DDoS protection, SSL certificates</li>
+                            <li><span class="budget-tag">Budget: $5K-8K</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Month 2: Fixes & Integration</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Audit Remediation</h4>
+                        <ul>
+                            <li><strong>Critical/High Issues:</strong> Immediate fixes (Week 1-2)</li>
+                            <li><strong>Medium Issues:</strong> Prioritized fixes (Week 2-3)</li>
+                            <li><strong>Re-audit:</strong> Verification of all fixes (Week 4)</li>
+                            <li><strong>Final Sign-off:</strong> Audit firm approval</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>KYC/AML Integration</h4>
+                        <ul>
+                            <li><strong>Provider:</strong> Aadhaar eKYC / DigiLocker integration</li>
+                            <li><strong>Video KYC:</strong> Tier 2 verification flow</li>
+                            <li><strong>AML Screening:</strong> Watchlist checking implementation</li>
+                            <li><span class="budget-tag">Budget: $10K-15K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Payment Gateway</h4>
+                        <ul>
+                            <li><strong>Primary:</strong> Razorpay integration (UPI, Cards, Net Banking)</li>
+                            <li><strong>Backup:</strong> Cashfree as secondary gateway</li>
+                            <li><strong>Stablecoin Minting:</strong> 1:1 IINRStablecoin mechanism</li>
+                            <li><strong>Testing:</strong> End-to-end payment flow validation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Month 3: Mainnet Deployment & Pilot Launch</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Smart Contract Deployment</h4>
+                        <ul>
+                            <li><strong>Mainnet Deploy:</strong> All 5 core contracts to XDC</li>
+                            <li><strong>Multi-sig Setup:</strong> 3-of-5 admin wallet</li>
+                            <li><strong>Verification:</strong> Contract source code verification</li>
+                            <li><strong>Emergency Controls:</strong> Test pause() functionality</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Pilot Project Onboarding</h4>
+                        <ul>
+                            <li><strong>Project 1:</strong> Shankar Mahadevan Content IP (flagship)</li>
+                            <li><strong>Project 2:</strong> Second curated IP project</li>
+                            <li><strong>LLP Formation:</strong> Legal entity setup for each project</li>
+                            <li><strong>Due Diligence:</strong> Complete asset valuation & documentation</li>
+                            <li><strong>TVL Cap:</strong> $100K max per project (risk management)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Controlled Launch</h4>
+                        <ul>
+                            <li><strong>Beta Users:</strong> Invite-only for first 100 investors</li>
+                            <li><strong>Monitoring:</strong> 24/7 platform monitoring activated</li>
+                            <li><strong>Support:</strong> Dedicated support team ready</li>
+                            <li><strong>Feedback Loop:</strong> Daily user feedback review</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Decision Gate: Phase 1 → Phase 2</h3>
+                <div class="warning-box">
+                    <h4>Go/No-Go Criteria (All must be YES to proceed)</h4>
+                    <ul>
+                        <li>✓ Smart contract audit completed with zero critical/high vulnerabilities</li>
+                        <li>✓ Legal opinion obtained confirming regulatory compliance</li>
+                        <li>✓ At least 2 live projects successfully launched</li>
+                        <li>✓ Minimum 100 KYC-verified investors successfully onboarded</li>
+                        <li>✓ Zero security incidents or fund losses</li>
+                        <li>✓ Platform uptime ≥ 99.5%</li>
+                        <li>✓ All critical bugs from user testing resolved</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PHASE 2 TAB -->
+            <div id="phase2" class="tab-content">
+                <h2>Phase 2: Stabilization & Proof of Model (Months 3-5)</h2>
+
+                <div class="info-box">
+                    <strong>Objective:</strong> Prove the complete investment lifecycle by executing the first dividend distribution, and refine the platform based on real-world user feedback.
+                </div>
+
+                <h3>Phase Objectives</h3>
+                <ul>
+                    <li>Successfully execute first dividend distribution (most critical user promise)</li>
+                    <li>Scale user base from 100 to 2,000+ verified investors</li>
+                    <li>Expand project portfolio to 5-7 live assets</li>
+                    <li>Build robust investor and creator dashboards</li>
+                    <li>Establish operational excellence in support and compliance</li>
+                </ul>
+
+                <h3>Month 4: First Dividend Distribution</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Revenue Collection & Distribution</h4>
+                        <ul>
+                            <li><strong>Revenue Deposit:</strong> Project generates first revenue (e.g., streaming royalties)</li>
+                            <li><strong>Smart Contract Test:</strong> Execute <code>distributeDividends()</code> function</li>
+                            <li><strong>Investor Notification:</strong> Email/SMS alerts for dividend credit</li>
+                            <li><strong>Tax Handling:</strong> TDS deduction and Form 16A generation</li>
+                            <li><strong>Validation:</strong> 100% of investors receive correct amount</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Admin Tools Development</h4>
+                        <ul>
+                            <li><strong>Revenue Management Portal:</strong> For depositing project earnings</li>
+                            <li><strong>Dividend Calculator:</strong> Automated pro-rata calculation</li>
+                            <li><strong>Audit Trail:</strong> Complete transaction history logging</li>
+                            <li><strong>Reporting:</strong> Financial reports for investors and tax authorities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>User Dashboard v1.5</h4>
+                        <ul>
+                            <li><strong>Portfolio View:</strong> Total investment value and breakdown</li>
+                            <li><strong>Dividend History:</strong> All past payouts with details</li>
+                            <li><strong>Project Updates:</strong> Feed from creators</li>
+                            <li><strong>Tax Documents:</strong> Downloadable TDS certificates</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Month 5: User Growth & Platform Refinement</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Marketing & User Acquisition</h4>
+                        <ul>
+                            <li><strong>Content Marketing:</strong> Educational blog posts, videos</li>
+                            <li><strong>Social Proof:</strong> Case studies from early investors</li>
+                            <li><strong>Referral Program:</strong> Incentivize existing users to refer</li>
+                            <li><strong>Target:</strong> 1,500+ new registered users</li>
+                            <li><span class="budget-tag">Budget: $15K-20K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Creator Dashboard v1</h4>
+                        <ul>
+                            <li><strong>Project Management:</strong> View investor list, cap table</li>
+                            <li><strong>Revenue Reporting:</strong> Submit revenue data for dividends</li>
+                            <li><strong>Communication:</strong> Post updates to investors</li>
+                            <li><strong>Analytics:</strong> Project performance metrics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Analytics Implementation</h4>
+                        <ul>
+                            <li><strong>Mixpanel Setup:</strong> User behavior tracking</li>
+                            <li><strong>Conversion Funnels:</strong> Signup → KYC → Investment</li>
+                            <li><strong>Cohort Analysis:</strong> User retention tracking</li>
+                            <li><strong>A/B Testing:</strong> Framework for feature experiments</li>
+                            <li><span class="budget-tag">Budget: $3K-5K</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Continuous Improvement</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Area</th>
+                            <th>Improvements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>User Experience</strong></td>
+                            <td>Streamline KYC flow based on user feedback, reduce investment steps from 7 to 4, improve mobile responsiveness</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Performance</strong></td>
+                            <td>Optimize API response times, implement caching layer, database query optimization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Support</strong></td>
+                            <td>Build comprehensive FAQ/knowledge base, implement chatbot for common queries, reduce response time to < 2 hours</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compliance</strong></td>
+                            <td>First tax filing completion, AML monitoring automation, quarterly compliance audit</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Decision Gate: Phase 2 → Phase 3</h3>
+                <div class="warning-box">
+                    <h4>Go/No-Go Criteria</h4>
+                    <ul>
+                        <li>✓ First dividend distribution executed successfully (100% accuracy)</li>
+                        <li>✓ 2,000+ KYC-verified users onboarded</li>
+                        <li>✓ 5+ live projects with total TVL > $500K</li>
+                        <li>✓ Platform uptime ≥ 99.7%</li>
+                        <li>✓ NPS score ≥ 50</li>
+                        <li>✓ Zero security incidents</li>
+                        <li>✓ Compliance audit passed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PHASE 3 TAB -->
+            <div id="phase3" class="tab-content">
+                <h2>Phase 3: Alternative Asset Expansion (Months 5-8)</h2>
+
+                <div class="info-box">
+                    <strong>Objective:</strong> Evolve beyond Content IP to support diverse asset classes (startup equity, real estate, collectibles), solidifying INVSTCHA as India's multi-asset RWA platform.
+                </div>
+
+                <h3>Phase Objectives</h3>
+                <ul>
+                    <li>Launch support for 2+ alternative asset types beyond Content IP</li>
+                    <li>Scale to 5,000+ verified investors and $2M-3M TVL</li>
+                    <li>Develop asset-specific smart contract templates</li>
+                    <li>Build internal due diligence and asset approval workflow</li>
+                    <li>Integrate Assets Positive brand and pipeline</li>
+                </ul>
+
+                <h3>Month 6: Alternative Asset Architecture</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Smart Contract Development</h4>
+                        <ul>
+                            <li><strong>Asset Type Framework:</strong> Modify <code>FactoryCore</code> to support multiple asset categories</li>
+                            <li><strong>Startup Equity Contract:</strong> New template with vesting schedules, liquidation preferences</li>
+                            <li><strong>Real Estate Contract:</strong> Template for property fractions with rental income distribution</li>
+                            <li><strong>Testing:</strong> Comprehensive testnet validation</li>
+                            <li><span class="budget-tag">Budget: $20K-30K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Legal Framework Extension</h4>
+                        <ul>
+                            <li><strong>Startup Equity:</strong> LLP structure for startup investments</li>
+                            <li><strong>Real Estate:</strong> SPV structure for property ownership</li>
+                            <li><strong>SEBI Consultation:</strong> Proactive engagement with regulators</li>
+                            <li><strong>Documentation:</strong> Asset-specific T&C and disclosures</li>
+                            <li><span class="budget-tag">Budget: $10K-15K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Due Diligence Portal</h4>
+                        <ul>
+                            <li><strong>Asset Submission:</strong> Creator/project application form</li>
+                            <li><strong>Evaluation Workflow:</strong> Multi-stage approval process</li>
+                            <li><strong>Documentation:</strong> Document collection and verification</li>
+                            <li><strong>Valuation:</strong> Integration with third-party valuation services</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Month 7: Security Audit & UI Redesign</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Contract Audit (Mini-Audit)</h4>
+                        <ul>
+                            <li><strong>Scope:</strong> New alternative asset contracts only</li>
+                            <li><strong>Focus:</strong> Logic vulnerabilities, edge cases</li>
+                            <li><strong>Remediation:</strong> Fix all issues before mainnet</li>
+                            <li><strong>Timeline:</strong> 3-4 weeks</li>
+                            <li><span class="budget-tag">Budget: $15K-20K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Multi-Asset Marketplace UI</h4>
+                        <ul>
+                            <li><strong>Homepage Redesign:</strong> Asset category navigation</li>
+                            <li><strong>Asset Detail Pages:</strong> Unique templates per asset type</li>
+                            <li><strong>Advanced Filters:</strong> Search by asset type, industry, risk level</li>
+                            <li><strong>Comparison Tool:</strong> Side-by-side project comparison</li>
+                            <li><span class="budget-tag">Budget: $15K-20K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Assets Positive Integration</h4>
+                        <ul>
+                            <li><strong>Brand Integration:</strong> Co-branding for alternative assets</li>
+                            <li><strong>Pipeline Import:</strong> Migrate existing deal flow</li>
+                            <li><strong>Team Onboarding:</strong> Train Assets Positive team on platform</li>
+                            <li><strong>Workflow Alignment:</strong> Merge due diligence processes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Month 8: Launch Alternative Assets</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>First Alternative Asset Projects</h4>
+                        <ul>
+                            <li><strong>Startup Equity:</strong> Launch 2-3 early-stage startup investments</li>
+                            <li><strong>Real Estate:</strong> Launch 1 commercial property fraction (if ready)</li>
+                            <li><strong>Marketing:</strong> Separate campaigns for each asset type</li>
+                            <li><strong>Education:</strong> Investor webinars on new asset classes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Enhanced Analytics</h4>
+                        <ul>
+                            <li><strong>Asset Performance:</strong> Track metrics by asset type</li>
+                            <li><strong>User Segmentation:</strong> Identify preferences by user cohort</li>
+                            <li><strong>Risk Modeling:</strong> Portfolio risk analysis tools</li>
+                            <li><strong>Reporting:</strong> Automated monthly investor reports</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Scalability Optimization (F3 Planning)</h4>
+                        <ul>
+                            <li><strong>Architecture Review:</strong> Assess gas costs at scale</li>
+                            <li><strong>Shared Logic Design:</strong> Plan migration to unified contracts</li>
+                            <li><strong>Cost Modeling:</strong> Project savings from optimization</li>
+                            <li><strong>Timeline:</strong> Prepare implementation for Phase 4</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Decision Gate: Phase 3 → Phase 4</h3>
+                <div class="warning-box">
+                    <h4>Go/No-Go Criteria</h4>
+                    <ul>
+                        <li>✓ 2+ alternative asset types live with successful first projects</li>
+                        <li>✓ 5,000+ verified users with 30%+ investing in alternative assets</li>
+                        <li>✓ Total TVL > $2M</li>
+                        <li>✓ Alternative asset contracts audited with zero critical issues</li>
+                        <li>✓ Platform can handle 12-15 simultaneous live projects</li>
+                        <li>✓ NPS score ≥ 60</li>
+                        <li>✓ Due diligence process validated with successful exits/returns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PHASE 4 TAB -->
+            <div id="phase4" class="tab-content">
+                <h2>Phase 4: Secondary Market & Global Expansion (Months 8-12)</h2>
+
+                <div class="info-box">
+                    <strong>Objective:</strong> Solve the liquidity problem by launching an internal P2P secondary market for Indian investors, and pilot the global utility token model for international expansion.
+                </div>
+
+                <h3>Phase Objectives</h3>
+                <ul>
+                    <li>Launch compliant secondary market for wrapper token trading</li>
+                    <li>Enable liquidity for Indian investors within closed ecosystem</li>
+                    <li>Launch first global utility token project (non-equity model)</li>
+                    <li>Scale to 10,000+ Indian users and 1,000+ global users</li>
+                    <li>Achieve $5M-8M TVL and $500K+ monthly secondary trading volume</li>
+                </ul>
+
+                <h3>Track A: Indian Secondary Market (Months 8-11)</h3>
+
+                <h4>Month 9: Secondary Market Development</h4>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Smart Contract Architecture</h4>
+                        <ul>
+                            <li><strong>New Contract:</strong> <code>SecondaryMarket.sol</code> for P2P atomic swaps</li>
+                            <li><strong>Order Book:</strong> On-chain limit orders (buy/sell)</li>
+                            <li><strong>KYC Verification:</strong> Enforce whitelist checks for both parties</li>
+                            <li><strong>Escrow Integration:</strong> Secure token + stablecoin exchange</li>
+                            <li><strong>Fee Structure:</strong> 1-2% transaction fee to platform</li>
+                            <li><span class="budget-tag">Budget: $25K-35K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Regulatory Compliance</h4>
+                        <ul>
+                            <li><strong>P2P Trading Legal Opinion:</strong> Validate compliance with securities law</li>
+                            <li><strong>Trade Reporting:</strong> Mechanism for regulatory reporting if required</li>
+                            <li><strong>Price Discovery:</strong> Fair market value determination</li>
+                            <li><strong>Anti-Manipulation:</strong> Controls against wash trading</li>
+                            <li><span class="budget-tag">Budget: $10K-15K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>UI/UX Development</h4>
+                        <ul>
+                            <li><strong>Browse Orders:</strong> View available buy/sell orders</li>
+                            <li><strong>Place Order:</strong> Create limit or market orders</li>
+                            <li><strong>Order Matching:</strong> Automatic execution when match found</li>
+                            <li><strong>Trade History:</strong> Complete transaction log</li>
+                            <li><span class="budget-tag">Budget: $20K-30K</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>Month 10: Security Audit & Testing</h4>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Full Security Audit (Critical)</h4>
+                        <ul>
+                            <li><strong>Scope:</strong> Complete audit of <code>SecondaryMarket.sol</code></li>
+                            <li><strong>Focus:</strong> Atomic swap logic, escrow security, reentrancy attacks</li>
+                            <li><strong>Remediation:</strong> Fix all critical/high issues</li>
+                            <li><strong>Re-audit:</strong> Verification after fixes</li>
+                            <li><span class="critical">MANDATORY - No launch without clean audit</span></li>
+                            <li><span class="budget-tag">Budget: $30K-40K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Beta Testing Program</h4>
+                        <ul>
+                            <li><strong>Closed Beta:</strong> 50-100 existing investors</li>
+                            <li><strong>Test Scenarios:</strong> Order placement, matching, cancellation</li>
+                            <li><strong>Stress Testing:</strong> High-volume concurrent trades</li>
+                            <li><strong>Bug Bounty:</strong> Extended program for secondary market</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Liquidity Bootstrapping</h4>
+                        <ul>
+                            <li><strong>Market Makers:</strong> Incentivize users to place orders</li>
+                            <li><strong>Initial Orders:</strong> Pre-populate order book at launch</li>
+                            <li><strong>Education:</strong> How-to guides for trading</li>
+                            <li><strong>Monitoring:</strong> Track liquidity depth and spread</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>Month 11: Secondary Market Launch</h4>
+                <ul>
+                    <li><strong>Mainnet Deployment:</strong> Deploy audited contracts</li>
+                    <li><strong>Phased Rollout:</strong> Start with 2-3 most liquid assets</li>
+                    <li><strong>24/7 Monitoring:</strong> Real-time trade surveillance</li>
+                    <li><strong>Customer Support:</strong> Dedicated trading support team</li>
+                    <li><strong>Success Metrics:</strong> $100K+ trading volume in first month</li>
+                </ul>
+
+                <h3>Track B: Global Utility Token Pilot (Months 10-12)</h3>
+
+                <h4>Month 10-11: Global Token Development</h4>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Legal Framework</h4>
+                        <ul>
+                            <li><strong>Utility Token Structure:</strong> Design token with clear utility (access, governance, rewards)</li>
+                            <li><strong>Jurisdictional Analysis:</strong> Identify favorable launch jurisdictions</li>
+                            <li><strong>Howey Test Review:</strong> Ensure structure avoids securities classification</li>
+                            <li><strong>Whitepaper:</strong> Comprehensive token documentation</li>
+                            <li><span class="budget-tag">Budget: $15K-20K</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Multi-Chain Strategy</h4>
+                        <ul>
+                            <li><strong>Primary Chain:</strong> BSC or Polygon (lower gas fees)</li>
+                            <li><strong>Bridge Development:</strong> Cross-chain compatibility if needed</li>
+                            <li><strong>Smart Contracts:</strong> ERC-20 standard implementation</li>
+                            <li><strong>Audit:</strong> Security audit for global contracts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Pilot Project Selection</h4>
+                        <ul>
+                            <li><strong>Criteria:</strong> Global IP with strong international fanbase</li>
+                            <li><strong>Utility Design:</strong> Define token benefits (exclusive content, NFT drops, voting rights)</li>
+                            <li><strong>Marketing:</strong> Global social media campaigns</li>
+                            <li><strong>Target:</strong> 1,000+ global investors in pilot</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>Month 12: Global Pilot Launch</h4>
+                <ul>
+                    <li><strong>Token Sale:</strong> Launch first global utility token project</li>
+                    <li><strong>Marketing Blitz:</strong> International PR, crypto community outreach</li>
+                    <li><strong>Multi-Language Support:</strong> Platform in English, Hindi (+ others as needed)</li>
+                    <li><strong>Payment Options:</strong> Crypto wallet support (MetaMask, WalletConnect)</li>
+                    <li><strong>Learning:</strong> Gather feedback for future global expansion</li>
+                </ul>
+
+                <h3>Future Roadmap (Beyond 12 Months)</h3>
+                <div class="initiative-grid">
+                    <div class="initiative-card">
+                        <h4>Q1 Year 2</h4>
+                        <ul>
+                            <li><strong>STO License Application:</strong> Begin formal process for security token registration</li>
+                            <li><strong>Mobile App:</strong> React Native iOS/Android app development</li>
+                            <li><strong>Shared Logic Migration (F3):</strong> Implement unified contract architecture</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Q2 Year 2</h4>
+                        <ul>
+                            <li><strong>Institutional Investors:</strong> Build institutional-grade features (bulk trading, API access)</li>
+                            <li><strong>Additional Asset Types:</strong> Commodities, art, luxury goods</li>
+                            <li><strong>Advanced Analytics:</strong> AI-powered portfolio recommendations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="initiative-card">
+                        <h4>Q3-Q4 Year 2</h4>
+                        <ul>
+                            <li><strong>Global Expansion:</strong> Launch in 3-5 additional countries</li>
+                            <li><strong>DeFi Integration:</strong> Lending/borrowing against tokenized assets</li>
+                            <li><strong>Marketplace Ecosystem:</strong> Third-party integrations and partnerships</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Final Decision Gate: Year 1 Complete</h3>
+                <div class="info-box">
+                    <h4>Success Criteria for Year 1</h4>
+                    <ul>
+                        <li>✓ 10,000+ verified Indian investors + 1,000+ global users</li>
+                        <li>✓ 25-30 live projects across 3+ asset types</li>
+                        <li>✓ $5M-8M total value locked</li>
+                        <li>✓ Secondary market live with $500K+ monthly volume</li>
+                        <li>✓ First global utility token successfully launched</li>
+                        <li>✓ Platform uptime 99.9%+ with zero security breaches</li>
+                        <li>✓ Positive unit economics and path to profitability</li>
+                        <li>✓ NPS score ≥ 65</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
+                            <li>
